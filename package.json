@@ -1,7 +1,7 @@
 {
   "name": "gostationary-kiosk",
   "productName": "gostationary-kiosk",
-  "version": "1.0.15",
+  "version": "1.0.18",
   "description": "GoStationary Kiosk Desktop App – wraps the kiosk web UI with silent printing",
   "homepage": "https://www.gostationary.in",
   "author": {
@@ -140,7 +140,7 @@
     "publish": {
       "provider": "github",
       "owner": "gostationery",
-      "repo": "gostationery_kiosk_electron",
+      "repo": "gostationary_kiosk_electron",
       "releaseType": "release"
     }
   },
@@ -150,7 +150,7 @@
     "koffi": "^3.0.2"
   },
   "devDependencies": {
-    "electron": "^33.0.0",
+    "electron": "^33.4.11",
     "electron-builder": "^26.8.1"
   }
 }

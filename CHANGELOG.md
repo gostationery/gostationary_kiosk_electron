@@ -3,6 +3,25 @@
 Tracks every released version of the Gostationery Kiosk desktop app and what changed.
 Newest first. Bump `version` in `package.json` for each release and add an entry here.
 
+## 1.0.18 — 2026-12-23
+**Kiosk UI: simpler future-token slips**
+- **Run the backend migration `20261223_walkin_tokens_continue_after_future.sql` before installing this version.** Without it a pre-sold token and a walk-in token can print the same number for the same day.
+- Future tokens print a plain number (3, not F-3) and no "FUTURE TOKEN" box. Date is the day the token is valid on; the purchase date and time are on a "Printed on" line at the bottom.
+- Today's slips are unchanged. No changes to printing or the main process.
+- Fix: automatic updates looked for a repository that does not exist (`gostationery_…` instead of `gostationary_kiosk_electron`) since 1.0.7. Machines on 1.0.7–1.0.17 must install this version by hand once; later versions arrive by themselves.
+
+## 1.0.17 — 2026-12-16
+**Rebuild of 1.0.16 with a fresh kiosk UI build**
+- Kiosk UI rebuilt from the merged free-token combos frontend. Same features as 1.0.16; installs as a new version so kiosks pick it up.
+- No changes to printing or the main process.
+
+## 1.0.16 — 2026-12-15
+**Kiosk UI: free-token combos, simpler Book ahead**
+- Free-token combos: a cart that completes a combo (e.g. Tea + Samosa) shows the free token as its own card in Review Order, after the paid items, with a FREE tag. Free tokens print as slips after the paid ones. The server grants them at payment; this needs the backend with `/combo-rules` deployed (without it the kiosk simply shows no free tokens).
+- Book ahead: pick one date, then add any tokens available on it. Cards match the Today cards; the "N left" count is hidden (a sold-out token still says so).
+- The Today / Book ahead switch is now a small pill under the Token / Products tabs instead of a second identical tab bar.
+- No changes to printing or the main process.
+
 ## 1.0.15 — 2026-10-23
 **Fix: double token prints, without the freeze that broke 1.0.13**
 - A slip already printed for an order is remembered on disk (`printed-slips.json`, 24 h) and is never printed again, even if the kiosk UI re-requests it, reloads or the app restarts.
